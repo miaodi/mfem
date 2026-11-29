@@ -27,6 +27,10 @@ if (MFEM_USE_MPI)
     EXTRA_HEADERS block_fespace_operator.hpp
     LIBRARIES mfem)
 
+  add_mfem_miniapp(pblock-gradient-mask
+    MAIN pblock-gradient-mask.cpp
+    LIBRARIES mfem)
+
   # Add the corresponding tests to the "test" target
   if (MFEM_ENABLE_TESTING)
     if (NOT (HYPRE_USING_CUDA OR HYPRE_USING_HIP))
@@ -47,6 +51,12 @@ if (MFEM_USE_MPI)
         -no-vis
         ${MPIEXEC_POSTFLAGS})
     endif()
+
+    add_test(NAME pblock-gradient-mask_np${MFEM_MPI_NP}
+      COMMAND ${MPIEXEC} ${MPIEXEC_NUMPROC_FLAG} ${MFEM_MPI_NP}
+      ${MPIEXEC_PREFLAGS}
+      $<TARGET_FILE:pblock-gradient-mask> -n 4
+      ${MPIEXEC_POSTFLAGS})
 
     add_test(NAME plor_solvers_np${MFEM_MPI_NP}
       COMMAND ${MPIEXEC} ${MPIEXEC_NUMPROC_FLAG} ${MFEM_MPI_NP}

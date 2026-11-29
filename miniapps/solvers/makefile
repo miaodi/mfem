@@ -27,7 +27,7 @@ LOR_ELAST_SRC = block_fespace_operator.cpp lor_elast.cpp
 LOR_ELAST_OBJ = $(LOR_ELAST_SRC:.cpp=.o)
 
 SEQ_MINIAPPS = lor_solvers
-PAR_MINIAPPS = block-solvers plor_solvers lor_elast
+PAR_MINIAPPS = block-solvers plor_solvers lor_elast pblock-gradient-mask
 
 ifeq ($(MFEM_USE_MPI),NO)
    MINIAPPS = $(SEQ_MINIAPPS)
@@ -91,6 +91,10 @@ lor_elast-tri: lor_elast
 lor_elast-hex: lor_elast
 	@$(call mfem-test,$<, $(RUN_MPI), Elasticity LOR miniapp,-l 1 -pa -o 2\
 	  -m ../../data/beam-hex.mesh)
+
+# Block gradient mask miniapp test
+pblock-gradient-mask-test-par: pblock-gradient-mask
+	@$(call mfem-test,$<, $(RUN_MPI), Block gradient mask miniapp,-n 4)
 
 # Generate an error message if the MFEM library is not built and exit
 $(MFEM_LIB_FILE):
