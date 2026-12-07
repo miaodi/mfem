@@ -354,7 +354,8 @@ int main(int argc, char *argv[])
    args.AddOption(&pn, "-pn", "--power-law-exponent",
                   "Power-law exponent; 1 is linear elasticity.");
    args.AddOption(&load, "-load", "--load", "Body force magnitude.");
-   args.AddOption(&rel_tol, "-rtol", "--newton-rtol", "Newton relative tolerance.");
+   args.AddOption(&rel_tol, "-rtol", "--newton-rtol",
+                  "Newton relative tolerance.");
    args.AddOption(&full, "-full", "--full-gradient", "-mask", "--masked-gradient",
                   "Reassemble all gradient blocks at every Newton iteration, "
                   "or only block (0,0) after the first.");
